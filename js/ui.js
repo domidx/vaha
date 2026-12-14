@@ -154,7 +154,7 @@ function home(el) {
     <section class="tiles">${tiles}</section>
     <div class="row"><a class="btn primary big" href="#/add">${svg('plus')} Add reading</a></div>
     <section><div class="sec-h"><h2>Recent readings</h2><a href="#/history">View all</a></div>
-    <div class="hlist compact">${rows.slice(-5).reverse().map(rowHTML).join('')}</div></section>`;
+    <div class="hlist compact tbl" style="--cols:${height() ? 5 : 4}"><div class="hhead"><span>Date</span><span>Weight kg</span><span>Body fat %</span><span>Fat kg</span><span>Waist cm</span>${height() ? '<span>BMI</span>' : ''}</div>${rows.slice(-5).reverse().map(rowHTML).join('')}</div></section>`;
 }
 
 function rowHTML(r) {
@@ -179,7 +179,7 @@ function history(el) {
   if (histSort === 'desc') vis.reverse();
   el.innerHTML = `<div class="toolbar"><label>Year <select id="yr"><option value="all">All</option>${years.map(y => `<option ${y === histYear ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
     <span class="muted">${vis.length} reading${vis.length === 1 ? '' : 's'}</span></div>
-    <div class="hlist"><div class="hhead"><button class="link" id="srt" aria-label="Sort by date">Date ${histSort === 'desc' ? '↓' : '↑'}</button><span>Weight kg</span><span>Body fat %</span><span>Fat kg</span><span>Waist cm</span>${height() ? '<span>BMI</span>' : ''}</div>
+    <div class="hlist tbl" style="--cols:${height() ? 5 : 4}"><div class="hhead"><button class="link" id="srt" aria-label="Sort by date">Date ${histSort === 'desc' ? '↓' : '↑'}</button><span>Weight kg</span><span>Body fat %</span><span>Fat kg</span><span>Waist cm</span>${height() ? '<span>BMI</span>' : ''}</div>
     ${vis.map(rowHTML).join('')}</div>
     <p class="muted foot">${all.length} readings, ${fmt.fmtDate(all[0].date)} to ${fmt.fmtDate(all[all.length - 1].date)}</p>`;
   $('#yr').onchange = e => { histYear = e.target.value; route(); };
